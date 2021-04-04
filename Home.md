@@ -5,6 +5,6 @@ In this page we can access to the exercises proposed in the final task of epigen
 
 We can find the following analyses:
 
-* Task 4: ATAC-seq analysis for the ENCDO451RUA ENTEx project donnor
+* [Task 4: ATAC-seq analysis for the ENCDO451RUA ENTEx project donnor](https://github.com/PatiGenius/EpigenomicsTask_MscOmics/wiki/ATAC-seq-analysis)
 
 * Task 5: Sigmoid colon and stomach distal regulatory activity 
