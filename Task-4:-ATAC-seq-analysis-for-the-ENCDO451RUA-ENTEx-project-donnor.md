@@ -140,4 +140,4 @@ For both tissues, we find 60688 peaks outside genes coordinates.
 We save both files in peaks.analyses folder within analyses directory.
 
 At this point, we have obtained the peaks that fall outside gene coordinates, for the whole gene body (not only protein coding genes), and for both stomach and sigmoid colon tissues.
-We can use this data for the following exercise, Task 5. 
+We can use this data for the following exercise, [Task 5](https://github.com/PatiGenius/EpigenomicsTask_MscOmics/wiki/Task-5:-Sigmoid-colon-and-stomach-distal-regulatory-activity). 
