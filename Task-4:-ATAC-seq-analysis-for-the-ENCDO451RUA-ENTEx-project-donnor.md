@@ -89,54 +89,63 @@ At this point, we can work with the bed files.
 
 ## For each tissue, we run an intersection analysis using BEDTools and report the following:
 
+To solve this section, we have to take in mind the next figure:
+
+![Intersect2DB](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/intersect_2DB.PNG)
+
+Where we intersect two data bases, A and B, and retrieve the peaks from A that overlap B.
+
 ### The number of peaks that intersect promoter regions
 
-`while read filename tissue; do 
-  bedtools intersect -a annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -b data/bed.files/"$filename".bed -u |\
-cut -f7 |\ (només genes_id)
+`cat analyses/bigBed.peaks.ids.txt |\
+while read filename tissue; do 
+  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u |\
+cut -f7 |\ 
   sort -u > analyses/peaks.analyses/genes.with.peaks."$tissue".txt
 done`
 
+
+
 The total number of peaks that intersect promoter regions in each tissue is:
 
-- Sigmoid colon: 14830 peaks that intersect promoter regions
+- Sigmoid colon: 38071 peaks that intersect promoter regions
 
 ![SigmoidPeaks](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/simgoid_peaks.png)
 
 
-- Stomach: 15029 peaks that intersect promoter regions
+- Stomach: 33169 peaks that intersect promoter regions
 
 ![StomachPeaks](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/stomach_peaks.png)
+
 
 ### The number of peaks that fall outside gene coordinates (whole gene body).
 
 1. We need to obtain the gene coordinates for the whole gene body from the primary assembly file (gencode.v24.primary_assembly.annotation.gtf)
 
-`awk '$3=="gene"' annotation/gencode.v24.primary_assembly.annotation.gtf |\
-cut -d ";" -f1 |\ 
-awk 'BEGIN{OFS="\t"}{print $1, $4, $5, $10, 0, $7, $10}' |\
-sed 's/\"//g' |\
-awk 'BEGIN{FS=OFS="\t"}$1!="chrM"{$2=($2-1); print $0}' > annotation/gencode.v24.whole.gene.body.bed`
+We did it in class, in the ChIP-seq analysis, so we just need to move the file from the annotation folder that belongs to ChIP-seq analysis to the annotation folder in ATAC-seq analysis directory.
 
-We save this file in the annotation folder.
+`cp ../ChIP-seq/annotation/gencode.v24.protein.coding.gene.body.bed`
 
 2. Now, we can look for the number of peaks that fall outside gene coordinates by computing the next:
 
-- For stomach:
+We remove the "-u" because it writes the original A entry once if any overlaps found in B, and what we want to obtain is the opposite, the original A entry that do not overlap B. We indicate it with the "-v".
 
-`../bin/discardRows.sh <(cat analyses/peaks.analyses/genes.with.peaks.stomach.txt) <(cat annotation/gencode.v24.whole.gene.body.bed |\
-cut -d "." -f1) > analyses/peaks.analyses/genes.stomach.outside.gene.coord.txt`
+`cat analyses/bigBed.peaks.ids.txt |\
+while read filename tissue; do 
+  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.gene.body.bed -v |\
+ sort > analyses/peaks.analyses/genes."$tissue".outside.gene.coord.txt
+done`
 
-![StomachOutside](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/peaks_outsidecoord_stomach_ATAC-seq.png)
 
-- For sigmoid colon:
+- For stomach: 37035 peaks that fall outside gene coordinates.
 
-`../bin/discardRows.sh <(cat analyses/peaks.analyses/genes.with.peaks.sigmoid_colon.txt) <(cat annotation/gencode.v24.whole.gene.body.bed |\
-cut -d "." -f1) > analyses/peaks.analyses/genes.sigmoid_colon.outside.gene.coord.txt`
+![StomachOut](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/stomach_peaks_outsideCoord.png)
 
-![SigmoidOutside](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/peaks_outsidecoord_sigmoid_ATAC-seq.png)
+- For sigmoid colon: 34537 peaks that fall outside gene coordinates.
 
-For both tissues, we find 60688 peaks outside genes coordinates.
+![SigmoidOut](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/simgoid_peaks_outsideCoord.png)
+
+
 We save both files in peaks.analyses folder within analyses directory.
 
 At this point, we have obtained the peaks that fall outside gene coordinates, for the whole gene body (not only protein coding genes), and for both stomach and sigmoid colon tissues.
