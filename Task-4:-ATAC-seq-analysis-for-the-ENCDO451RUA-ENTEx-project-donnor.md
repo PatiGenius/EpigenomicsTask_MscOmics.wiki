@@ -41,7 +41,11 @@ sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/bigBed.peaks.ids.txt
 `
 
-(imatge)
+We obtain the following ids:
+
+- ENCFF28TUHP for sigmoid colon
+
+- ENCFF762IFP for stomach
 
 3. At this point, we have the id's and can obtain the bigBed files:
 
@@ -51,8 +55,7 @@ while read filename; do
 done
 `
 
-
-(imatge)
+![bigBed](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/bigBedfiles_ATAC-seq.png)
 
 
 4. We comprove that msd5 values match with the ones obtained:
@@ -71,7 +74,7 @@ We obtain the md5sum.txt file, stored in data folder, and we can check the equal
 
 `less data/bigBed.files/md5sum.txt`
 
-(imatge)
+![md5values](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/md5values_ATAC-seq_bigBedfiles.png)
 
 We can see that the names correspond to the ones stored in the bigBed.peaks.ids.txt
 
@@ -96,13 +99,14 @@ done`
 
 The total number of peaks that intersect promoter regions in each tissue is:
 
-- Sigmoid colon
+- Sigmoid colon: 14830 peaks that intersect promoter regions
 
-(imatge)
+![SigmoidPeaks](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/simgoid_peaks.png)
 
-- Stomach 
 
-(imatge)
+- Stomach: 15029 peaks that intersect promoter regions
+
+![StomachPeaks](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/stomach_peaks.png)
 
 ### The number of peaks that fall outside gene coordinates (whole gene body).
 
@@ -123,12 +127,17 @@ We save this file in the annotation folder.
 `../bin/discardRows.sh <(cat analyses/peaks.analyses/genes.with.peaks.stomach.txt) <(cat annotation/gencode.v24.whole.gene.body.bed |\
 cut -d "." -f1) > analyses/peaks.analyses/genes.stomach.outside.gene.coord.txt`
 
+![StomachOutside](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/peaks_outsidecoord_stomach_ATAC-seq.png)
+
 - For sigmoid colon:
 
 `../bin/discardRows.sh <(cat analyses/peaks.analyses/genes.with.peaks.sigmoid_colon.txt) <(cat annotation/gencode.v24.whole.gene.body.bed |\
 cut -d "." -f1) > analyses/peaks.analyses/genes.sigmoid_colon.outside.gene.coord.txt`
 
+![SigmoidOutside](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/peaks_outsidecoord_sigmoid_ATAC-seq.png)
+
+For both tissues, we find 60688 peaks outside genes coordinates.
 We save both files in peaks.analyses folder within analyses directory.
 
-At this point, we have obtained the peaks that fall outside gene coordinates, for the whole gene body (not only protein coding genes), both for stomach and sigmoid colon tissues.
+At this point, we have obtained the peaks that fall outside gene coordinates, for the whole gene body (not only protein coding genes), and for both stomach and sigmoid colon tissues.
 We can use this data for the following exercise, Task 5. 
