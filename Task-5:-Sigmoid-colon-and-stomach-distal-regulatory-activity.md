@@ -164,3 +164,18 @@ The strucutre of the output is the next one (we use as example the file correspo
 `stomach.dist<- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.stomach.tsv", sep="\t")
 sigmoid.dist<- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.sigmoid_colon.tsv", sep="\t")`
 
+I change the colnames, to the corresponding information that each variable contains:
+
+`colnames(stomach.dist)<- c("Closest.Gene","Start","distance")
+colnames(sigmoid.dist)<- c("Closest.Gene","Start","distance")`
+
+We perform the mean and the median of the distance for each case:
+
+`mean.stomach<- mean(stomach.dist[,"distance"])
+mean.sigmoid<- mean(sigmoid.dist[,"distance"])
+median.stomach<- median(stomach.dist[,"distance"])
+median.sigmoid<- median(sigmoid.dist[,"distance"])`
+
+We finally show the results by displaying them on a list. The code appears in the next image, together with the results:
+
+![resultsR](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/results_R_CloseGenes_Dist_RegElem.png)
