@@ -74,7 +74,7 @@ done`
 
 We can see that they do correspond with the ones described above from the bigBed files.
 
-**4. Now, we need to convert the bigBed files to bed files in order to be able to manipulate data and use the intersect functions from bedtools.**
+**4. Now, we need to convert the bigBed files to bed files in order to be able to manipulate data and use the intersect function from bedtools.**
 
 - For H3K4me1
 
