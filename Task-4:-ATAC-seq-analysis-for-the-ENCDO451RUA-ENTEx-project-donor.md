@@ -1,6 +1,6 @@
 # ATAC-seq analysis
 
-We perform all the steps needed to obtain from the ATAC-seq analysis, the number of peaks falling outside the gene coordinates (chromatin-accessibility signatures). These peaks will be used in task 5 to perform the distal regulatory elements catalogue.
+We perform an ATAC-seq analysis with the aim to obtain the number of peaks that fall outside the gene coordinates (chromatin-accessibility signatures). These peaks will be used in task 5 to perform the distal regulatory elements catalogue.
 
 ## We move to folder ATAC-seq, and create folders to store bigBed data files and peaks analyses files. We organise them in a consistent way (as done for ChIP-seq)
 
