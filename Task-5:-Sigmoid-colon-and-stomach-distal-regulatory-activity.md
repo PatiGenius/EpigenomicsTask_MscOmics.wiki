@@ -121,7 +121,7 @@ From the results obtained in the previous exercise, we may select just those fro
 
 ![regStomach](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/Peaks_regElem_stomach.PNG)
 
-- For sigmoid: 10734 regulatory elements located on chromosome 1
+- For sigmoid colon: 10734 regulatory elements located on chromosome 1
 
 `grep -F “chr1” analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt | awk 'BEGIN{FS=OFS="\t"} {print $4,$2}’ > analyses/ peaks.analyses/regulatory.elements.starts.sigmoid_colon.tsv`
 
