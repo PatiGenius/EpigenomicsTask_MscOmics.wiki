@@ -70,7 +70,7 @@ awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" ";
   awk '$2!=$3' data/"$file_type".files/md5sum.txt
 done`
 
-We obtain the md5sum.txt file, stored in data folder, and we can check the equality of the names.
+We obtain the md5sum.txt file, stored in data folder, and we can see the following names:
 
 `less data/bigBed.files/md5sum.txt`
 
