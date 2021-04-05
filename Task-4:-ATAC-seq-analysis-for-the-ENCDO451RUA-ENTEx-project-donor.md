@@ -76,7 +76,7 @@ We obtain the md5sum.txt file, stored in data folder, and we can see the followi
 
 ![md5values](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/md5values_ATAC-seq_bigBedfiles.png)
 
-We can see that the names correspond to the ones stored in the bigBed.peaks.ids.txt
+The names correspond to the ones stored in the bigBed.peaks.ids.txt
 
 5. We transform the data to bedFiles:
 
