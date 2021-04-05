@@ -58,7 +58,7 @@ done
 ![bigBed](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/bigBedfiles_ATAC-seq.png)
 
 
-4. We comprove that msd5 values match with the ones obtained:
+4. We test whether the msd5 values match with the ones obtained:
 
 ` ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,45 > data/"$file_type".files/md5sum.txt
   cat data/"$file_type".files/md5sum.txt |
