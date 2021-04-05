@@ -95,3 +95,72 @@ sort -u > analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt`
   sort -u > analyses/peaks.analyses/genes.peaks.overlap.stomach.txt`
 
 ![intStomach](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/overlap_stomach.png)
+
+## We focus on regulatory elements located on chromosome 1 and generate a regulatory.elements.starts.tsv gile that contains the name of the regulatory region (original ATAC-seq peak) and the start (5') coordinate of the region
+
+From the results of the previous exercise, we may select just those from chromosome 1 and print in the first column, the column containing the original ATAC-seq peak and in the second one, the start coordinate.
+
+- For stomach: 8602 regulatory elements located on chromosome 1
+
+`grep -F “chr1” analyses/peaks.analyses/genes.peaks.overlap.stomach.txt | awk 'BEGIN{FS=OFS="\t"} {print $4,$2}’ > analyses/ peaks.analyses/regulatory.elements.starts.stomach.tsv`
+
+![regStomach](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/Peaks_regElem_stomach.PNG)
+
+- For sigmoid: 10734 regulatory elements located on chromosome 1
+
+`grep -F “chr1” analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt | awk 'BEGIN{FS=OFS="\t"} {print $4,$2}’ > analyses/ peaks.analyses/regulatory.elements.starts.sigmoid_colon.tsv`
+
+![regSigmoid](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/Peaks_regElem_sigmoid.PNG)
+
+## We focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates that we have generated and used before (annotation/gencode.v24.protein.coding.gene.body.bed), we prepare a tab-separated file called gene.starts.tsv which stores the name of the gene in the first column and the start coordinate in the second one. 
+
+We use the next code:
+
+`awk 'BEGIN{FS=OFS="\t"} $1==”chr1” {if ($6=="+"){start=$2} else {start=$3}; print $4, start}' ../ChIP-seq/annotation/gencode.v24.protein.coding.gene.body.bed > analyses/gene.starts.tsv`
+
+![chr1-PC](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/proteinCoding_chr1.png)
+
+## We download the python script to bin folder inside epigenomics_uvic directory and have a lookt to the help page
+
+`cp ../../Downloads/gent.distance.py ../bin`: we download the python script and then move it to from Downloads to bin folder.
+
+`python ../bin/get.distance.py -h`: we look the help page
+
+The script uses two arguments: an input (file gene.starts.tsv) a start (5' coordinate of a regulatory element). We may complete the script with the instructions to be able to obtain, for a given start coordinate, the closest gene, the start of this gene and the distance to the regulatory element.
+
+![script.py](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/pyhton_script.png)
+
+We check if we have correctly defined the variables by running the following command:
+
+`python ../bin/get.distance.py --input analyses/gene.starts.tsv --start 980000`: we are expected to obtain as output _ENSG00000187642.9	982093 2093 _. 
+
+![CheckScript](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/check_script.py_works.png)
+
+
+## Now, for each regulatory element contained in the file regulatory.elements.starts.$tissue.tsv, we retrieve the closest gene and the distance to the it by using the python script.
+
+We run the next code:
+
+`for tissue in stomach sigmoid_colon; do
+cat analyses/peaks.analyses/regulatory.elements.starts.$tissue.tsv |\
+ while read element start; do 
+   python ../bin/get.distance.py --input analyses/gene.starts.tsv --start $start 
+done > analyses/peaks.analyses/regulatoryElements.genes.distances.$tissue.tsv
+done`
+
+And obtain two files: _regulatoryElements.genes.distances.stomach.tsv_ and _regulatoryElements.genes.distances.sigmoid_colon.tsv_.
+
+The strucutre of the output is the next one (we use as example the file corresponding to sigmoid colon):
+
+![Structure](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/structure_output_RegElem_dist.png)
+
+
+## At last, we use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.$tissue.tsv files
+
+`R`: we run R 
+
+`getwd()`: to be sure that we are in the correct working directory
+
+`stomach.dist<- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.stomach.tsv", sep="\t")
+sigmoid.dist<- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.sigmoid_colon.tsv", sep="\t")`
+
