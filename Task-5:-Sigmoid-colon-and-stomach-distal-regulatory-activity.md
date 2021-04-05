@@ -141,7 +141,7 @@ We use the next code:
 
 `python ../bin/get.distance.py -h`: we look the help page
 
-The script uses two arguments: an input (file gene.starts.tsv) a start (5' coordinate of a regulatory element). We may complete the script with the instructions to be able to obtain, for a given start coordinate, the closest gene, the start of this gene and the distance to the regulatory element.
+The script uses two arguments: an input (file gene.starts.tsv) and a start coordinate (5' coordinate of a regulatory element). We may complete the script with the instructions to be able to obtain, for a given start coordinate, the closest gene, the start of this gene and the distance to the regulatory element.
 
 ![script.py](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/pyhton_script.png)
 
