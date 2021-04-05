@@ -1,6 +1,6 @@
 # Distal regulatory activity
 
-In this final task we use the results from the previous section, in which we have obtained the peaks for both sigmoid colon and stomach that fall oustide gene body coordinates. This information will serve us to create a distal regulatory elements catalogue.
+In this final task we use the results from the previous section (Task4)[https://github.com/PatiGenius/EpigenomicsTask_MscOmics/wiki/Task-4:-ATAC-seq-analysis-for-the-ENCDO451RUA-ENTEx-project-donnor], in which we have obtained the peaks for both sigmoid colon and stomach that fall oustide gene body coordinates. This information will serve us to create a distal regulatory elements catalogue.
 
 ## We create a folder regulatory_elements inside the epigenomics_uvic. Here we save all the subsequent results.
 
@@ -41,14 +41,14 @@ We also create the rest of directories:
 
 - For H3K4me1
 
-`cut -f1 analyses/bigBed.peaks.H3K27ac.txt |\
+`cut -f1 analyses/bigBed.peaks.H3K27ac.txt |
 while read filename; do
   wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"
 done`
 
 - For H3K27ac
 
-`cut -f1 analyses/bigBed.peaks.H3K4me1.txt |\
+`cut -f1 analyses/bigBed.peaks.H3K4me1.txt |
 while read filename; do
   wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"
 done`
@@ -61,9 +61,9 @@ The results are the following:
 
 `for file_type in bigBed; do
   ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".peaks.*.txt) ../ChIP-seq/metadata.tsv | cut -f1,45 > data/"$file_type".files/md5sum.txt
-  cat data/"$file_type".files/md5sum.txt |\
+  cat data/"$file_type".files/md5sum.txt |
   while read filename original_md5sum; do 
-    md5sum data/"$file_type".files/"$filename"."$file_type" |\
+    md5sum data/"$file_type".files/"$filename"."$file_type" |
     awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' 
   done > tmp 
   mv tmp data/"$file_type".files/md5sum.txt
@@ -78,14 +78,14 @@ We can see that they do correspond with the ones described above from the bigBed
 
 - For H3K4me1
 
-`cut -f1 analyses/bigBed.peaks.H3K4me1.txt |\
+`cut -f1 analyses/bigBed.peaks.H3K4me1.txt |
 while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
 done`
 
 - For H3K27ac
 
-`cut -f1 analyses/bigBed.peaks.H3K27ac.txt |\
+`cut -f1 analyses/bigBed.peaks.H3K27ac.txt |
 while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
 done `
@@ -98,7 +98,7 @@ Now we can perform the intersect between the obtained peaks falling outside gene
 
 - For sigmoid colon
 
-`bedtools intersect -a ../ATAC-seq/analyses/peaks.analyses/genes.sigmoid_colon.outside.gene.coord.txt -b data/bed.files/ENCFF724ZOF.bed data/bed.files/ENCFF872UHN.bed -u |\
+`bedtools intersect -a ../ATAC-seq/analyses/peaks.analyses/genes.sigmoid_colon.outside.gene.coord.txt -b data/bed.files/ENCFF724ZOF.bed data/bed.files/ENCFF872UHN.bed -u |
 sort -u > analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt`
 
 ![intSigmoid](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/overlap_sigmoid.png)
@@ -106,7 +106,7 @@ sort -u > analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt`
 
 - For stomach
 
-`bedtools intersect -a ../ATAC-seq/analyses/peaks.analyses/genes.stomach.outside.gene.coord.txt -b data/bed.files/ENCFF844XRN.bed data/bed.files/ENCFF977LBD.bed -u |\
+`bedtools intersect -a ../ATAC-seq/analyses/peaks.analyses/genes.stomach.outside.gene.coord.txt -b data/bed.files/ENCFF844XRN.bed data/bed.files/ENCFF977LBD.bed -u |
   sort -u > analyses/peaks.analyses/genes.peaks.overlap.stomach.txt`
 
 ![intStomach](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/overlap_stomach.png)
@@ -157,7 +157,7 @@ We check if we have correctly defined the variables by running the following com
 We run the next code:
 
 `for tissue in stomach sigmoid_colon; do
-cat analyses/peaks.analyses/regulatory.elements.starts.$tissue.tsv |\
+cat analyses/peaks.analyses/regulatory.elements.starts.$tissue.tsv |
  while read element start; do 
    python ../bin/get.distance.py --input analyses/gene.starts.tsv --start $start 
 done > analyses/peaks.analyses/regulatoryElements.genes.distances.$tissue.tsv
