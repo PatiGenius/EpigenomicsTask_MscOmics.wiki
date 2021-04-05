@@ -1,6 +1,6 @@
 # Distal regulatory activity
 
-In this final task we use the results from the previous section (Task4)[https://github.com/PatiGenius/EpigenomicsTask_MscOmics/wiki/Task-4:-ATAC-seq-analysis-for-the-ENCDO451RUA-ENTEx-project-donnor], in which we have obtained the peaks for both sigmoid colon and stomach that fall oustide gene body coordinates. This information will serve us to create a distal regulatory elements catalogue.
+In this final task we use the results from the previous section [Task 4](https://github.com/PatiGenius/EpigenomicsTask_MscOmics/wiki/Task-4:-ATAC-seq-analysis-for-the-ENCDO451RUA-ENTEx-project-donnor), in which we have obtained the peaks for both sigmoid colon and stomach that fall oustide gene body coordinates. This information will serve us to create a distal regulatory elements catalogue.
 
 ## We create a folder regulatory_elements inside the epigenomics_uvic. Here we save all the subsequent results.
 
