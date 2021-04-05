@@ -45,18 +45,14 @@ The results are the following:
 **3. We may verify the md5 values**
 
 `for file_type in bigBed; do
-
   ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".peaks.*.txt) ../ChIP-seq/metadata.tsv | cut -f1,45 > data/"$file_type".files/md5sum.txt
-
   cat data/"$file_type".files/md5sum.txt |\
   while read filename original_md5sum; do 
     md5sum data/"$file_type".files/"$filename"."$file_type" |\
     awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' 
   done > tmp 
   mv tmp data/"$file_type".files/md5sum.txt
-
   awk '$2!=$3' data/"$file_type".files/md5sum.txt
-
 done`
 
 ![checkValues](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/verify_md5_peaks.png)
@@ -81,7 +77,7 @@ done `
 
 At this point we have available 4 bed files, obtained for 2 histone marks (H3K4me1,H3K27ac) and 2 tissues (stomach, sigmoid colon).
 
-Now we can perform the intersect between the obtained peaks falling outsinde genes coordinates and the peaks of each one of the marks both in stomach and in simgoid colon.
+Now we can perform the intersect between the obtained peaks falling outside genes coordinates and the peaks of each one of the marks both in stomach and in simgoid colon.
 
 **5. Performing the intersect: from the starting catalogue of open regions (peaks obtained in task 4 ATAC-seq falling outside genes coordinates) we select those that overlap peaks of both histone marks in each tissue.**
 
