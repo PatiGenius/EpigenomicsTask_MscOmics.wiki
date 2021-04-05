@@ -97,6 +97,8 @@ Where we intersect two data bases, A and B, and retrieve the peaks from A that o
 
 ### The number of peaks that intersect promoter regions
 
+The data query (A: -a) corresponds to the bed file format available for each one of the tissues. From this data, we want to retrieve the number of peaks that intersect promoter regions. Coordinates of promoter regions are stored in the _gencode.v24.protein.coding.non.redundant.TSS.bed_ database (B, -b).
+
 `cat analyses/bigBed.peaks.ids.txt |
 while read filename tissue; do 
   bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u |
@@ -119,6 +121,10 @@ The total number of peaks that intersect promoter regions in each tissue is:
 
 
 ### The number of peaks that fall outside gene coordinates (whole gene body).
+
+The data query (A: -a) corresponds to the one in bed file format for each one of the tissues. From this data, we want to retrieve the number of peaks that fall outside gene coordinates. Whole gene body coordinates are stored in the database _gencode.v24.protein.coding.gene.body.bed_ (B, -b). We need to intersect both data bases and retrieve the regions that do not overlap ("-u").
+
+We follow 2 steps:
 
 1. We need to obtain the gene coordinates for the whole gene body from the primary assembly file (gencode.v24.primary_assembly.annotation.gtf)
 
@@ -148,5 +154,5 @@ done`
 
 We save both files in peaks.analyses folder within analyses directory.
 
-At this point, we have obtained the peaks that fall outside gene coordinates, for the whole gene body (not only protein coding genes), and for both stomach and sigmoid colon tissues.
+At this point, we have obtained the peaks that fall outside gene coordinates, for the whole gene body and for both stomach and sigmoid colon tissues.
 We can use this data for the following exercise, [Task 5](https://github.com/PatiGenius/EpigenomicsTask_MscOmics/wiki/Task-5:-Sigmoid-colon-and-stomach-distal-regulatory-activity). 
