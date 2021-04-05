@@ -8,7 +8,7 @@ In this final task we use the results from the previous section, in which we hav
 
 ## From the starting catalogue of open regions in each tissue, we select the ones that overlaps peaks of H3K27ac and H3K4me1 in each tissue. We get a list of candidade distal regulatory elements.
 
-**1. First, we need to obtain the peaks for H3K4me1 and H3K27ac. We select them from the metadata file available in the ChIP-seq folder. **
+**1. First, we need to obtain the peaks for H3K4me1 and H3K27ac. We select them from the metadata file available in the ChIP-seq folder.**
 
 - For H3K4me1
 
