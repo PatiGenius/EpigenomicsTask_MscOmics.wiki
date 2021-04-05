@@ -143,11 +143,11 @@ while read filename tissue; do
 done`
 
 
-- For stomach: 37035 peaks that fall outside gene coordinates.
+- For stomach: 34537 peaks that fall outside gene coordinates.
 
 ![StomachOut](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/stomach_peaks_outsideCoord.png)
 
-- For sigmoid colon: 34537 peaks that fall outside gene coordinates.
+- For sigmoid colon: 37035 peaks that fall outside gene coordinates.
 
 ![SigmoidOut](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/simgoid_peaks_outsideCoord.png)
 
