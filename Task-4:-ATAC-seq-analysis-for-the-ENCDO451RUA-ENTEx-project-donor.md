@@ -23,7 +23,7 @@ We start from epigenomics_uvic directory. We move to the created ATAC-seq folder
 
 ## We retrieve from a newly generated metadata file ATAC-seq peaks (bigBed narrow, pseudoreplicated peaks, assembly GRCh38) for stomach and sigmoid colon for the donor ENCDO451RUA. 
 
-1. First, we need to obtain the link that allow us to obtain the metadata file. From ENCODE project web, we look for the ATAC-seq information belonging to the ENCD0451RUA donnor, both for stomach and sigmoid colon tissues and GRCh38 assembly. 
+1. First, we need to obtain the link that allows us to obtain the metadata file. From ENCODE project web, we look for the ATAC-seq information belonging to the ENCD0451RUA donnor, both for stomach and sigmoid colon tissues and GRCh38 assembly. 
 
 We obtain a .txt file that contains the following link: “https://www.encodeproject.org/metadata/?type=Experiment&replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&assay_title=ATAC-seq&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach” 
 
