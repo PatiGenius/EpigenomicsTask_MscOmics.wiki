@@ -187,10 +187,13 @@ I change the column names to the corresponding information that each variable co
 
 We perform the mean and the median of the distance for each case:
 
-`mean.stomach<- mean(stomach.dist[,"distance"])
-mean.sigmoid<- mean(sigmoid.dist[,"distance"])
-median.stomach<- median(stomach.dist[,"distance"])
-median.sigmoid<- median(sigmoid.dist[,"distance"])`
+`mean.stomach<- mean(stomach.dist[,"distance"])`
+
+`mean.sigmoid<- mean(sigmoid.dist[,"distance"])`
+
+`median.stomach<- median(stomach.dist[,"distance"])`
+
+`median.sigmoid<- median(sigmoid.dist[,"distance"])`
 
 We finally show the results by displaying them on a list. The code appears in the next image, together with the results:
 
