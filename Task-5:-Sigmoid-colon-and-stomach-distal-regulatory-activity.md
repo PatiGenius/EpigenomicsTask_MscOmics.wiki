@@ -147,7 +147,7 @@ The script uses two arguments: an input (file gene.starts.tsv) and a start coord
 
 We check if we have correctly defined the variables by running the following command:
 
-`python ../bin/get.distance.py --input analyses/gene.starts.tsv --start 980000`: we are expected to obtain as output _ENSG00000187642.9	982093 2093 _. 
+`python ../bin/get.distance.py --input analyses/gene.starts.tsv --start 980000`: we are expected to obtain as output _ENSG00000187642.9-982093-2093_. 
 
 ![CheckScript](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/check_script.py_works.png)
 
