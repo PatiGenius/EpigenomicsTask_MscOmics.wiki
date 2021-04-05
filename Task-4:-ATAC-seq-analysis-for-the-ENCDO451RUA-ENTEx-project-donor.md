@@ -47,7 +47,7 @@ We obtain the following ids:
 
 - ENCFF762IFP for stomach
 
-3. At this point, we have the id's and can obtain the bigBed files:
+3. At this point, we have the ids and can obtain the bigBed files:
 
 `cut -f1 analyses/bigBed.peaks.ids.txt |
 while read filename; do
