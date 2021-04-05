@@ -8,12 +8,12 @@ In this final task we use the results from the previous section, in which we hav
 
 We also create the rest of directories:
 
-`mkdir annotation
-mkdir data
-mkdir analyses
-mkdir analyses/peaks.analyses
-mkdir data/bed.files
-mkdir data/bigBed.files `
+`mkdir annotation`
+`mkdir data`
+`mkdir analyses`
+`mkdir analyses/peaks.analyses`
+`mkdir data/bed.files`
+`mkdir data/bigBed.files `
 
 ## From the starting catalogue of open regions in each tissue, we select the ones that overlaps peaks of H3K27ac and H3K4me1 in each tissue. We get a list of candidade distal regulatory elements.
 
