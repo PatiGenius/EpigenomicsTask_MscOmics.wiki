@@ -33,11 +33,11 @@ We download the metadata.tsv using the next code:
 
 2. Second, we are now able to filter for the information we want:
 
-`grep -F "bigBed_narrow" metadata.tsv |\
-grep -F "pseudoreplicated_peaks" |\ 
-grep -F "GRCh38" |\ 
-awk "BEGIN{FS=OFS="\t"}{print $1, $10, $22}" |\
-sort -k2,2 -k1,1r |\ 
+`grep -F "bigBed_narrow" metadata.tsv |
+grep -F "pseudoreplicated_peaks" |
+grep -F "GRCh38" |
+awk "BEGIN{FS=OFS="\t"}{print $1, $10, $22}" |
+sort -k2,2 -k1,1r |
 sort -k2,2 -u > analyses/bigBed.peaks.ids.txt
 `
 
@@ -49,7 +49,7 @@ We obtain the following ids:
 
 3. At this point, we have the id's and can obtain the bigBed files:
 
-`cut -f1 analyses/bigBed.peaks.ids.txt |\
+`cut -f1 analyses/bigBed.peaks.ids.txt |
 while read filename; do
   wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"
 done
@@ -61,9 +61,9 @@ done
 4. We comprove that msd5 values match with the ones obtained:
 
 ` ../bin/selectRows.sh <(cut -f1 analyses/"$file_type".*.ids.txt) metadata.tsv | cut -f1,45 > data/"$file_type".files/md5sum.txt
-  cat data/"$file_type".files/md5sum.txt |\
+  cat data/"$file_type".files/md5sum.txt |
   while read filename original_md5sum; do 
-  md5sum data/"$file_type".files/"$filename"."$file_type" |\
+  md5sum data/"$file_type".files/"$filename"."$file_type" |
 awk -v filename="$filename" -v original_md5sum="$original_md5sum" 'BEGIN{FS=" "; OFS="\t"}{print filename, original_md5sum, $1}' 
   done > tmp 
   mv tmp data/"$file_type".files/md5sum.txt
@@ -80,7 +80,7 @@ We can see that the names correspond to the ones stored in the bigBed.peaks.ids.
 
 5. We transform the data to bedFiles:
 
-`cut -f1 analyses/bigBed.peaks.ids.txt |\
+`cut -f1 analyses/bigBed.peaks.ids.txt |
 while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
 done`
@@ -97,10 +97,10 @@ Where we intersect two data bases, A and B, and retrieve the peaks from A that o
 
 ### The number of peaks that intersect promoter regions
 
-`cat analyses/bigBed.peaks.ids.txt |\
+`cat analyses/bigBed.peaks.ids.txt |
 while read filename tissue; do 
-  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u |\
-cut -f7 |\ 
+  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed -u |
+cut -f7 |
   sort -u > analyses/peaks.analyses/genes.with.peaks."$tissue".txt
 done`
 
@@ -130,9 +130,9 @@ We did it in class, in the ChIP-seq analysis, so we just need to move the file f
 
 We remove the "-u" because it writes the original A entry once if any overlaps found in B, and what we want to obtain is the opposite, the original A entry that do not overlap B. We indicate it with the "-v".
 
-`cat analyses/bigBed.peaks.ids.txt |\
+`cat analyses/bigBed.peaks.ids.txt |
 while read filename tissue; do 
-  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.gene.body.bed -v |\
+  bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.gene.body.bed -v |
  sort > analyses/peaks.analyses/genes."$tissue".outside.gene.coord.txt
 done`
 
