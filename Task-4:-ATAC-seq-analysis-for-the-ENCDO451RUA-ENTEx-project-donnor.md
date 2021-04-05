@@ -124,7 +124,7 @@ The total number of peaks that intersect promoter regions in each tissue is:
 
 We did it in class, in the ChIP-seq analysis, so we just need to move the file from the annotation folder that belongs to ChIP-seq analysis to the annotation folder in ATAC-seq analysis directory.
 
-`cp ../ChIP-seq/annotation/gencode.v24.protein.coding.gene.body.bed`
+`cp ../ChIP-seq/annotation/gencode.v24.protein.coding.gene.body.bed annotation`
 
 2. Now, we can look for the number of peaks that fall outside gene coordinates by computing the next:
 
