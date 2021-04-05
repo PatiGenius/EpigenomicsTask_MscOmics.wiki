@@ -111,7 +111,7 @@ sort -u > analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt`
 
 ![intStomach](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/overlap_stomach.png)
 
-## We focus on regulatory elements located on chromosome 1 and generate a regulatory.elements.starts.tsv gile that contains the name of the regulatory region (original ATAC-seq peak) and the start (5') coordinate of the region
+## We focus on regulatory elements located on chromosome 1 and generate a regulatory.elements.starts.tsv file that contains the name of the regulatory region (original ATAC-seq peak) and the start (5') coordinate of the region
 
 From the results of the previous exercise, we may select just those from chromosome 1 and print in the first column, the column containing the original ATAC-seq peak and in the second one, the start coordinate.
 
