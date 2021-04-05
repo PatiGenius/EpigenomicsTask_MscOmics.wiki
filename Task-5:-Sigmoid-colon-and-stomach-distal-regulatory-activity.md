@@ -113,7 +113,7 @@ sort -u > analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt`
 
 ## We focus on regulatory elements located on chromosome 1 and generate a regulatory.elements.starts.tsv file that contains the name of the regulatory region (original ATAC-seq peak) and the start (5') coordinate of the region
 
-From the results of the previous exercise, we may select just those from chromosome 1 and print in the first column, the column containing the original ATAC-seq peak and in the second one, the start coordinate.
+From the results obtained in the previous exercise, we may select just those from chromosome 1. We print in the first column the information about the original ATAC-seq peak and in the second column, the start coordinate.
 
 - For stomach: 8602 regulatory elements located on chromosome 1
 
@@ -135,7 +135,7 @@ We use the next code:
 
 ![chr1-PC](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/proteinCoding_chr1.png)
 
-## We download the python script to bin folder inside epigenomics_uvic directory and have a lookt to the help page
+## We download the python script to bin folder inside epigenomics_uvic directory and have a look to the help page
 
 `cp ../../Downloads/gent.distance.py ../bin`: we download the python script and then move it to from Downloads to bin folder.
 
