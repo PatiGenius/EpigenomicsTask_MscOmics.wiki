@@ -179,10 +179,11 @@ The strucutre of the output is the next one (we use as example the file correspo
 `stomach.dist<- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.stomach.tsv", sep="\t")
 sigmoid.dist<- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.sigmoid_colon.tsv", sep="\t")`
 
-I change the colnames, to the corresponding information that each variable contains:
+I change the column names to the corresponding information that each variable contains:
 
-`colnames(stomach.dist)<- c("Closest.Gene","Start","distance")
-colnames(sigmoid.dist)<- c("Closest.Gene","Start","distance")`
+`colnames(stomach.dist)<- c("Closest.Gene","Start","distance")`
+
+`colnames(sigmoid.dist)<- c("Closest.Gene","Start","distance")`
 
 We perform the mean and the median of the distance for each case:
 
