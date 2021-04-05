@@ -151,8 +151,7 @@ We check if we have correctly defined the variables by running the following com
 
 ![CheckScript](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/check_script.py_works.png)
 
-
-## Now, for each regulatory element contained in the file regulatory.elements.starts.$tissue.tsv, we retrieve the closest gene and the distance to the it by using the python script.
+## Now, for each regulatory element contained in the file regulatory.elements.starts.$tissue.tsv, we retrieve the closest gene and the distance to this gene by using the python script.
 
 We run the next code:
 
