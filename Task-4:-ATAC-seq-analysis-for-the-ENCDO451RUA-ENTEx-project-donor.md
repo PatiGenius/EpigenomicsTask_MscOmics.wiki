@@ -93,7 +93,7 @@ To solve this section, we have to take in mind the next figure:
 
 ![Intersect2DB](https://raw.githubusercontent.com/PatiGenius/EpigenomicsTask_MscOmics/main/intersect_2DB.PNG)
 
-Where we intersect two data bases, A and B, and retrieve the peaks from A that overlap B.
+Where we intersect two data bases, A and B, and retrieve the peaks from A that overlap B. We can use different arguments in the fucntion as for example "-u", "-wa", "-wb" and -"u", which allow us to obtain the information in different ways.
 
 ### The number of peaks that intersect promoter regions
 
